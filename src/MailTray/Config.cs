@@ -16,6 +16,7 @@ internal sealed class CompteConfig
     public bool DansBadge { get; set; } = true;          // compté dans l'icône unique
     public bool CompterChat { get; set; } = true;
     public bool Notifications { get; set; } = true;
+    public bool DansWebhook { get; set; } = true;        // compté dans les envois au webhook
 
     public CompteConfig Clone() => (CompteConfig)MemberwiseClone();
 }

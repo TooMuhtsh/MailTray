@@ -34,7 +34,7 @@ Dans Paramètres, Général, renseigner l'adresse d'un webhook. MailTray y envoi
  "comptes":[{"nom":"Travail","mails":3,"chat":1,"connecte":true}]}
 ```
 
-Le dernier envoi apparaît dans Diagnostic.
+Seuls les comptes dont l'option « Envoyé au webhook » est active sont comptés. Le dernier envoi apparaît dans Diagnostic.
 
 ## Mise à jour
 
