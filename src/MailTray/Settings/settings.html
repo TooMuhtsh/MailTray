@@ -289,6 +289,7 @@ function renderAccount(i) {
       <div class="row"><div class="text"><div class="label">Compté dans l'icône unique</div></div>${sw('dansBadge', a.dansBadge)}</div>
       <div class="row"><div class="text"><div class="label">Compter les messages Chat</div></div>${sw('compterChat', a.compterChat)}</div>
       <div class="row"><div class="text"><div class="label">Notifications</div></div>${sw('notifications', a.notifications)}</div>
+      <div class="row"><div class="text"><div class="label">Envoyé au webhook ${info('Les mails et messages Chat de ce compte sont comptés dans les envois à l\'adresse de webhook (Général).')}</div></div>${sw('dansWebhook', a.dansWebhook !== false)}</div>
     </div>
     <div class="card"><div class="row">
       <div class="text"><div class="label">Supprimer ce compte</div></div>
@@ -375,7 +376,7 @@ function bind() {
     const i = +current.slice(4), a = c.comptes[i];
     const nom = document.getElementById('nom');
     nom.oninput = () => { a.nom = nom.value; document.querySelector('.page-head h1').textContent = nom.value || 'Sans nom'; renderNav(); refreshSavebar(); };
-    for (const k of ['actif', 'dansBadge', 'compterChat', 'notifications']) toggle(k, (v) => a[k] = v);
+    for (const k of ['actif', 'dansBadge', 'compterChat', 'notifications', 'dansWebhook']) toggle(k, (v) => a[k] = v);
     const move = (d) => { const j = i + d; [c.comptes[i], c.comptes[j]] = [c.comptes[j], c.comptes[i]]; current = 'acc-' + j; render(); };
     document.getElementById('up').onclick = () => move(-1);
     document.getElementById('down').onclick = () => move(1);
@@ -388,7 +389,7 @@ function bind() {
 
 function addAccount() {
   const c = state.config;
-  c.comptes.push({ nom: 'Compte ' + (c.comptes.length + 1), index: 0, profil: c.comptes.length === 0 ? '' : newProfile(), actif: true, dansBadge: true, compterChat: true, notifications: true });
+  c.comptes.push({ nom: 'Compte ' + (c.comptes.length + 1), index: 0, profil: c.comptes.length === 0 ? '' : newProfile(), actif: true, dansBadge: true, compterChat: true, notifications: true, dansWebhook: true });
   current = 'acc-' + (c.comptes.length - 1);
   render();
   const nom = document.getElementById('nom');
