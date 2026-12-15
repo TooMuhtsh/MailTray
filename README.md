@@ -15,6 +15,7 @@ Gmail et Google Chat dans une fenêtre dédiée sous Windows, avec le nombre de 
 - Raccourcis dans le clic droit de la barre des tâches, un par compte et un pour les paramètres.
 - Mise à jour en un clic.
 - Lancement avec Windows, désactivable.
+- Envoi facultatif des compteurs à une adresse de son choix (webhook Home Assistant, par exemple).
 
 ## Installation
 
@@ -23,6 +24,17 @@ Gmail et Google Chat dans une fenêtre dédiée sous Windows, avec le nombre de 
 3. Le placer dans un dossier à soi et le lancer.
 
 WebView2 est déjà présent sur Windows 10 et 11.
+
+## Envoyer les compteurs à Home Assistant
+
+Dans Paramètres, Général, renseigner l'adresse d'un webhook. MailTray y envoie en POST, à chaque changement et toutes les 5 minutes :
+
+```json
+{"source":"mailtray","machine":"PC","mails":3,"chat":1,"connecte":true,
+ "comptes":[{"nom":"Travail","mails":3,"chat":1,"connecte":true}]}
+```
+
+Le dernier envoi apparaît dans Diagnostic.
 
 ## Mise à jour
 
@@ -38,7 +50,7 @@ La compilation fonctionne aussi sous Linux.
 
 ## Confidentialité
 
-MailTray ne collecte aucune donnée et n'envoie rien à son auteur ni à un tiers. L'app communique uniquement avec les serveurs de Google, comme un navigateur. Les sessions et les réglages restent sur le PC, dans `%APPDATA%\MailTray`.
+MailTray ne collecte aucune donnée et n'envoie rien à son auteur ni à un tiers. L'app communique uniquement avec les serveurs de Google, comme un navigateur. Seule exception, si on la remplit soi-même : l'adresse de webhook des paramètres, qui reçoit uniquement le nombre de mails et de messages Chat non lus, et le nom de chaque compte. Les sessions et les réglages restent sur le PC, dans `%APPDATA%\MailTray`.
 
 ## Modifications du système
 

@@ -260,6 +260,10 @@ function renderGeneral() {
         <div class="stepper"><button id="int-minus" aria-label="Moins">−</button><output id="int">${c.intervalleSecondes} s</output><button id="int-plus" aria-label="Plus">+</button></div></div>
       <div class="row"><div class="text"><div class="label">Lancer avec Windows</div></div>${sw('startup', state.startup)}</div>
     </div>
+    <div class="card">
+      <div class="row"><div class="text"><div class="label">Envoyer les compteurs à une adresse ${info('Facultatif. MailTray envoie en POST JSON le nombre de mails et de messages Chat non lus à cette adresse (par exemple un webhook Home Assistant), à chaque changement et toutes les 5 minutes.')}</div></div></div>
+      <div class="row"><div class="field"><input id="webhook" value="${esc(c.webhook || '')}" placeholder="https://…" autocomplete="off" spellcheck="false"><label for="webhook">Adresse du webhook (vide = rien n'est envoyé)</label></div></div>
+    </div>
   </section>`;
 }
 
@@ -365,6 +369,8 @@ function bind() {
     document.getElementById('int-minus').onclick = () => step(-5);
     document.getElementById('int-plus').onclick = () => step(5);
     toggle('startup', (v) => state.startup = v);
+    const wh = document.getElementById('webhook');
+    wh.oninput = () => { c.webhook = wh.value.trim(); refreshSavebar(); };
   } else if (current.startsWith('acc-')) {
     const i = +current.slice(4), a = c.comptes[i];
     const nom = document.getElementById('nom');
@@ -448,7 +454,7 @@ send({ type: 'ready' });
 
 // Aperçu hors de l'app
 if (!host) onHost({ type: 'init', version: 'aperçu', etats: [{ id: 'principal', connecte: true, mails: 3, chat: 1 }, { id: 'compte-1a2b3c4d', connecte: false, mails: 0, chat: 0 }], dataFolder: 'C:\\Users\\...\\AppData\\Roaming\\MailTray', startup: true,
-  config: { modeIcone: 'unique', intervalleSecondes: 10, comptes: [
+  config: { modeIcone: 'unique', intervalleSecondes: 10, webhook: '', comptes: [
     { nom: 'Learneo', index: 0, profil: '', actif: true, dansBadge: true, compterChat: true, notifications: true },
     { nom: 'Perso', index: 0, profil: 'compte-1a2b3c4d', actif: true, dansBadge: false, compterChat: false, notifications: true }] } });
 </script>
