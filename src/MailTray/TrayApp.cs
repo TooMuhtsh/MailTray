@@ -12,6 +12,7 @@ internal sealed class TrayApp : ApplicationContext
     private readonly System.Windows.Forms.Timer _poll = new();
     private readonly Control _ui = new();   // pour revenir sur le thread de l'interface
     private SettingsWindow? _settings;
+    private readonly Webhook _webhook = new();
     private bool _firstBuild = true;
 
     /// <summary>Une icône du tray et les comptes qu'elle additionne.</summary>
@@ -377,6 +378,8 @@ internal sealed class TrayApp : ApplicationContext
             using var overlay = total > 0 ? BadgeIcon.Overlay(total, mail == 0) : null;
             Taskbar.SetOverlay(w.Window.Handle, overlay, total > 0 ? $"{total} non lus" : null);
         }
+
+        _webhook.Publish(_cfg.Webhook, _watchers);
     }
 
     // ---------- Fenêtres ----------
@@ -401,6 +404,7 @@ internal sealed class TrayApp : ApplicationContext
     {
         var text = $"MailTray {Application.ProductVersion}\nMode d'icône : {_cfg.ModeIcone}\n\n"
                  + string.Join("\n", _watchers.Select(w => w.Diagnostic()))
+                 + $"\nWebhook : {_webhook.Status}\n"
                  + $"\nRéglages : {Config.FilePath}";
         try { Clipboard.SetText(text); } catch { }
         MessageBox.Show(text + "\n\n(Texte copié dans le presse-papiers.)", "MailTray : diagnostic");

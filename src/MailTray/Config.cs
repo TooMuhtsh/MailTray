@@ -29,6 +29,7 @@ internal sealed class Config
     public List<CompteConfig> Comptes { get; set; } = new();
     public string ModeIcone { get; set; } = ModeUnique;
     public int IntervalleSecondes { get; set; } = 10;    // relève de secours du flux des mails
+    public string Webhook { get; set; } = "";             // adresse qui reçoit les compteurs ("" = rien n'est envoyé)
     public bool PremierLancementFait { get; set; }
 
     // Anciens réglages (0.1 à 0.3), repris une fois puis effacés.
