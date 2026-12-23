@@ -28,6 +28,8 @@ internal sealed class Webhook
             return;
         }
 
+        watchers = watchers.Where(w => w.Cfg.DansWebhook).ToList();
+
         var payload = new
         {
             source = "mailtray",
